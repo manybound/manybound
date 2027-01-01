@@ -1,0 +1,66 @@
+{
+    $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+    extends: [
+        'config:best-practices',
+        ':pinAllExceptPeerDependencies',
+        ':semanticCommits',
+        ':semanticPrefixFixDepsChoreOthers',
+    ],
+    labels: ['dependencies'],
+    platformAutomerge: true,
+    platformCommit: 'enabled',
+    separateMinorPatch: true,
+    // automerge lock file updates
+    lockFileMaintenance: {
+        enabled: true,
+        automerge: true,
+        addLabels: ['automerge'],
+    },
+    packageRules: [
+        // Passing CI is our criterion for auto-merging these updates.
+        {
+            description: 'Auto-merge some update types',
+            matchUpdateTypes: ['patch', 'pinDigest'],
+            automerge: true,
+            addLabels: ['automerge'],
+        },
+        {
+            description: 'Automerge patch and minor updates to selected Java test dependencies.',
+            matchDatasources: ['maven'],
+            matchPackageNames: ['org.junit.*:*', 'org.mockito:*'],
+            matchUpdateTypes: ['patch', 'minor'],
+            automerge: true,
+            addLabels: ['automerge'],
+        },
+        {
+            description: 'Automerge patch and minor updates to selected npm build tools.',
+            matchPackageNames: [
+                '@commitlint/cli',
+                '@commitlint/config-conventional',
+                'prettier',
+                'prettier-plugin-toml',
+            ],
+            matchUpdateTypes: ['patch', 'minor'],
+            automerge: true,
+            addLabels: ['automerge'],
+        },
+        {
+            description: 'Automerge patch and minor Node.js updates in GitHub Actions.',
+            matchManagers: ['github-actions'],
+            matchPackageNames: ['node'],
+            matchUpdateTypes: ['patch', 'minor'],
+            automerge: true,
+            addLabels: ['automerge'],
+        },
+        // Disable updates
+        {
+            description: [
+                "Don't update engines in package.json.",
+                'The engines ensure the base line for our development environment.',
+                "We don't want to enforce explicit versions, as they are manually managed by devs.",
+            ],
+            matchDepTypes: ['engines'],
+            enabled: false,
+        },
+    ],
+}
