@@ -1,0 +1,25 @@
+.md-status--template::after {
+    mask-image: url('book-dashed.svg');
+}
+
+.md-status--draft::after {
+    mask-image: url('badge.svg');
+}
+
+.md-status--proposed::after {
+    mask-image: url('badge-question-mark.svg');
+}
+
+.md-status--accepted::after {
+    mask-image: url('badge-check.svg');
+}
+
+.md-status--rejected::after {
+    mask-image: url('badge-x.svg');
+}
+
+/* deprecated is a default state */
+
+.md-status--superseded::after {
+    mask-image: url('file-symlink.svg');
+}
