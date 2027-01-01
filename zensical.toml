@@ -1,0 +1,211 @@
+[project]
+# repository specific settings
+site_name = 'Manybound'
+site_url = 'https://manybound.github.io/manybound'
+site_description = 'Self-hosted platform to discover, organize and share your personal library with family and friends.'
+site_author = 'Manybound Team <manybound@kuxhaus.de>'
+repo_url = 'https://github.com/manybound/manybound'
+repo_name = 'manybound'
+
+# The edit_uri is used to generate the view and edit this page links.
+# The default uses master as default branch
+# This uses main but also hardcodes the default docs directory.
+edit_uri = 'edit/main/docs'
+extra_css = [
+    # icons for our custom page status (see below)
+    'assets/css/page-status.css',
+]
+
+[[project.extra.social]]
+icon = 'fontawesome/brands/github'
+link = 'https://github.com/manybound'
+
+# *** Tags
+# https://zensical.org/docs/setup/tags/
+[project.extra.tags]
+# Types
+# using the same name as the tag sometimes doesn't work.
+# Therefore, we use a prefix "manybound-tag-" and sometimes change the name for the tag identifiers.
+Architecture = 'manybound-tag-architecture'
+Convention = 'manybound-tag-conv'
+Decision = 'manybound-tag-adr'
+Template = 'manybound-tag-template'
+
+# *** Page status
+# https://zensical.org/docs/authoring/frontmatter/#page-status
+# If you add a new status, you also need to add a corresponding icon in assets/css/page-status.css
+[project.extra.status]
+# general states
+draft = 'Draft'
+template = 'Template'
+# ADR states
+proposed = 'Proposed'
+accepted = 'Accepted'
+superseded = 'Superseded'
+rejected = 'Rejected'
+deprecated = 'Deprecated'
+
+[project.theme]
+language = 'en'
+features = [
+    # *** Navigation settings
+    # https://zensical.org/docs/setup/navigation/
+
+    # index.md is directly attached to its section, for providing overview pages.
+    'navigation.indexes',
+    # Header is automatically hidden when the user scrolls past a certain threshold,
+    # leaving more space for content.
+    'header.autohide',
+    # Breadcrumb navigation is rendered above the title of each page.
+    'navigation.path',
+    # The (right) sidebar is automatically scrolled so that the active anchor is always visible.
+    'toc.follow',
+    # A back-to-top button can be shown when the user, after scrolling down, starts to scroll up
+    # again.
+    'navigation.top',
+    # Footer should include links to the previous and next page of the current page.
+    'navigation.footer',
+
+    # Experimental
+    'navigation.prune',
+
+    # * Settings for large viewports above 1220px, no changes on mobile.
+    # Top-level sections are rendered in a menu layer below the header.
+    'navigation.tabs',
+    # Top-level sections are rendered as groups in the sidebar.
+    'navigation.sections',
+
+    # *** Content actions
+    # https://zensical.org/docs/setup/repository/#content-actions
+    # Show "View source of this page" and "Edit this page" actions.
+    'content.action.view',
+    'content.action.edit',
+
+    'content.footnote.tooltips',
+]
+
+# *** Theme
+
+# customize some icons
+[project.theme.icon]
+# Use GitHub icon for the repository link in the header
+repo = 'fontawesome/brands/github'
+# Icon for "View source of this page" action.
+view = 'material/eye'
+# Icon for "Edit this page" action.
+edit = 'material/pencil'
+
+[project.theme.icon.tag]
+default = 'lucide/hash'
+# Types
+manybound-tag-architecture = 'lucide/landmark'
+manybound-tag-convention = 'lucide/signpost'
+manybound-tag-adr = 'fontawesome/solid/people-group'
+manybound-tag-template = 'lucide/book-dashed'
+
+# Allow toggling between light and dark mode
+# and use system preference
+[[project.theme.palette]]
+media = '(prefers-color-scheme: light)'
+scheme = 'default'
+toggle.icon = 'lucide/sun'
+toggle.name = 'Switch to dark mode'
+
+[[project.theme.palette]]
+media = '(prefers-color-scheme: dark)'
+scheme = 'slate'
+toggle.icon = 'lucide/moon'
+toggle.name = 'Switch to light mode'
+
+# *** Plugins
+# Extended formatting
+# https://zensical.org/docs/authoring/formatting/
+[project.markdown_extensions.pymdownx.caret]
+
+[project.markdown_extensions.pymdownx.mark]
+
+[project.markdown_extensions.pymdownx.tilde]
+
+# Keyboard keys
+[project.markdown_extensions.pymdownx.keys]
+
+# Allow shortcodes for icons and emojis (e.g. :smile:)
+# https://zensical.org/docs/setup/extensions/python-markdown-extensions/#emoji
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = 'zensical.extensions.emoji.twemoji'
+emoji_generator = 'zensical.extensions.emoji.to_svg'
+
+[project.markdown_extensions.pymdownx.details]
+
+# Activate content tabs
+# https://zensical.org/docs/authoring/content-tabs/
+[project.markdown_extensions.pymdownx.tabbed]
+# only this style is supported by Zensical
+alternate_style = true
+# add header id to the permalink
+combine_header_slug = true
+
+# Activate image captions
+[project.markdown_extensions.pymdownx.blocks.caption]
+
+# Activate task lists
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+clickable_checkbox = true
+
+[project.markdown_extensions.pymdownx.superfences]
+# enable mermaid support for diagams
+custom_fences = [
+    { name = 'mermaid', class = 'mermaid', format = 'pymdownx.superfences.fence_code_format' },
+]
+
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
+
+# Render GitHub-style alerts as admonitions:
+# > [!NOTE]
+# > Useful information that users should know, even when skimming content.
+# https://zensical.org/docs/authoring/admonitions/#github-callouts
+[project.markdown_extensions.pymdownx.quotes]
+callouts = true
+
+# add HTML attributes to Markdown elements
+# https://zensical.org/docs/setup/extensions/python-markdown/#attribute-lists
+[project.markdown_extensions.attr_list]
+
+# Write Markdown in HTML blocks
+# https://zensical.org/docs/setup/extensions/python-markdown/#markdown-in-html
+[project.markdown_extensions.md_in_html]
+
+# Generate table of contents for each page
+# https://zensical.org/docs/setup/extensions/python-markdown/#table-of-contents
+[project.markdown_extensions.toc]
+# add permalinks to each heading
+permalink = true
+toc_depth = 3
+
+# Activate admonitions
+# https://zensical.org/docs/authoring/admonitions/
+[project.markdown_extensions.admonition]
+
+# Activate footnotes
+# https://zensical.org/docs/authoring/footnotes/
+[project.markdown_extensions.footnotes]
+
+# Reduce the size of generated HTML, JavaScript, and CSS.
+# https://zensical.org/docs/compatibility/mkdocs/plugins/#minify
+[project.plugins.minify]
+minify_html = true
+minify_css = true
+minify_js = true
+
+# Configure tags page
+# https://zensical.org/docs/setup/tags/
+# https://zensical.org/docs/compatibility/mkdocs/plugins/#tags
+[project.plugins.tags]
+tags_hierarchy = true
+tags_hierarchy_separator = ':'
+
+# Navigation order, section titles, and visibility are controlled through page metadata.
+# https://zensical.org/docs/compatibility/mkdocs/plugins/#nav-weight
+[project.plugins.mkdocs-nav-weight]
