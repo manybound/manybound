@@ -1,0 +1,2 @@
+npm run format:ignore-check
+npm run format:lint

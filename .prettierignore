@@ -1,0 +1,11 @@
+# generated file
+package-lock.json
+
+# ide configuration
+/.idea
+
+# husky state
+/.husky/_/
+
+# Installed node.js modules
+node_modules/
