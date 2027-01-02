@@ -1,15 +1,15 @@
 ---
-title: '0001: GitHub monorepo'
 status: accepted
 tags:
-    - Decision
+    - Decision:Organization
 ---
 
 # 0001: GitHub monorepo
 
-## Status
-
-Accepted.
+- status: accepted
+- date: 2027-01-01
+- deciders:
+    - Sebastian Kuxhaus
 
 ## Context
 
