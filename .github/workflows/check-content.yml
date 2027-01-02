@@ -1,0 +1,70 @@
+name: 'Check Pull Request Content'
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: check-pr-content-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: 'Other Code & Documentation'
+    runs-on: 'ubuntu-latest'
+
+    steps:
+      - name: Checkout git repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+
+      - name: Install NPM dependencies
+        run: npm ci
+
+      - name: Check Formatting
+        if: always()
+        run: npm run format:lint
+
+  commits:
+    name: 'Commits'
+    runs-on: 'ubuntu-latest'
+
+    steps:
+      - name: Checkout git repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # we need all commits for linting
+          fetch-depth: '0'
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+
+      - name: Install NPM dependencies
+        run: npm ci
+
+      - name: Check Commits
+        if: always()
+        run: npx commitlint --strict --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+  # this job (name) is referenced by our PR rules
+  # adding a job to the `needs` array will include it in the PR checks
+  required-checks:
+    name: 'Required Content Checks'
+    runs-on: ubuntu-latest
+    needs:
+      - format
+      - commits
+    # run even if a needed task is failed
+    if: always()
+    steps:
+      - name: PR is ok
+        if: ${{ !(contains(needs.*.result, 'failure')) }}
+        run: exit 0
+      - name: Some PR check failed
+        if: ${{ contains(needs.*.result, 'failure') }}
+        run: exit 1
