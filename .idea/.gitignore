@@ -14,6 +14,10 @@
 # settings for checkins
 !/vcs.xml
 
+# Dictionaries for spell checking
+!dictionaries/
+!dictionaries/names.xml
+
 # never share this settings
 /shelf/
 /modules.xml
