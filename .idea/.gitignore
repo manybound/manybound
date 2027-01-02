@@ -1,0 +1,29 @@
+# This folder contains the settings for the IntelliJ IDE
+# see https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
+
+# We share only some settings (which are explicitly added as an exception)
+*
+# store this file in git
+!.gitignore
+
+# the following settings should be explicitly shared
+# Encoding settings
+!/encodings.xml
+# required Plugins
+!/externalDependencies.xml
+# settings for checkins
+!/vcs.xml
+
+# never share this settings
+/shelf/
+/modules.xml
+/tasks.xml
+/workspace.xml
+
+# default folder with query files
+/queries/
+# Datasource local storage files
+/dataSources/
+/dataSources.local.xml
+# Editor-based HTTP Client requests
+/httpRequests/
