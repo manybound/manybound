@@ -28,6 +28,7 @@ link = 'https://github.com/manybound'
 # Therefore, we use a prefix "manybound-tag-" and sometimes change the name for the tag identifiers.
 Architecture = 'manybound-tag-architecture'
 Convention = 'manybound-tag-conv'
+Example = 'manybound-tag-example'
 Decision = 'manybound-tag-adr'
 Template = 'manybound-tag-template'
 
@@ -100,6 +101,7 @@ default = 'lucide/hash'
 # Types
 manybound-tag-architecture = 'lucide/landmark'
 manybound-tag-convention = 'lucide/signpost'
+manybound-tag-example = 'material/book-open-page-variant'
 manybound-tag-adr = 'fontawesome/solid/people-group'
 manybound-tag-template = 'lucide/book-dashed'
 
