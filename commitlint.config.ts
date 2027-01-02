@@ -42,12 +42,25 @@ const config: UserConfig = {
     ],
     rules: {
         // keep the summary concise
-        'header-max-length': [RuleConfigSeverity.Error, 'always', 72],
-        'body-max-line-length': [RuleConfigSeverity.Error, 'always', 80],
+        'header-max-length': [RuleConfigSeverity.Error, 'always', 50],
+        'body-max-line-length': [RuleConfigSeverity.Error, 'always', 72],
         // Always add an issue number
         'trailer-exists': [RuleConfigSeverity.Error, 'always', 'Issue'],
         // allowed types
         'type-enum': [RuleConfigSeverity.Error, 'always', allowedTypes],
+        'scope-enum': [
+            RuleConfigSeverity.Error,
+            'always',
+            {
+                scopes: ['backend', 'web', 'ios'],
+                scopesByType: {
+                    docs: ['adr', 'dev', 'user'],
+                    build: ['npm', 'gradle'],
+                    ci: ['github'],
+                    chore: ['deps', 'ide'],
+                },
+            },
+        ],
     },
 };
 
