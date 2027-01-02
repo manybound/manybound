@@ -33,6 +33,10 @@ jobs:
     name: 'Commits'
     runs-on: 'ubuntu-latest'
 
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
     steps:
       - name: Checkout git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,7 +53,13 @@ jobs:
 
       - name: Check Commits
         if: always()
-        run: npx commitlint --strict --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+        run: |
+          npx commitlint --strict --from ${BASE_SHA} --to ${HEAD_SHA} --verbose
+
+      - name: Check Commit Emails
+        if: always()
+        run: |
+          bash dev-support/validate-email.sh "${BASE_SHA}..${HEAD_SHA}"
 
   # this job (name) is referenced by our PR rules
   # adding a job to the `needs` array will include it in the PR checks
