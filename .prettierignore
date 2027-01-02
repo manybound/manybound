@@ -9,3 +9,10 @@ package-lock.json
 
 # Installed node.js modules
 node_modules/
+
+# Python virtual environments
+.venv/
+
+# local Zensical documentation build
+/.cache/
+/site/

@@ -36,3 +36,7 @@ bin/
 .env
 .local-tokens
 /out/
+
+# local Zensical documentation build
+/.cache/
+/site/
