@@ -5,7 +5,7 @@ tags:
     - Decision:Frontend
 ---
 
-# 0007: Contract-first OpenAPI
+# 0008: Contract-first OpenAPI
 
 ## Status
 
@@ -42,6 +42,6 @@ That would make the backend implementation the primary source of the contract ra
 ## Related
 
 - [0001: GitHub monorepo](0001-monorepo.md)
-- [0003: Quarkus Backend](0003-quarkus-backend.md)
-- [0004: Angular Web Frontend](0004-angular-web-frontend.md)
-- [0005: Native Swift client](0005-native-swift-client.md)
+- [0004: Quarkus Backend](0004-quarkus-backend.md)
+- [0005: Angular Web Frontend](0005-angular-web-frontend.md)
+- [0006: Native Swift client](0006-native-swift-client.md)
