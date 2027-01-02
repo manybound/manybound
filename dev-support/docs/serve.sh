@@ -12,4 +12,4 @@ if [ ! -d "${SCRIPT_DIR}/.venv" ]; then
 fi
 
 source "${SCRIPT_DIR}/.venv/bin/activate"
-zensical serve -f zensical.toml
+zensical serve --config-file zensical.toml --open
